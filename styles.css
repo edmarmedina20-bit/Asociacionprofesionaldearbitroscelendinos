@@ -1,0 +1,7 @@
+
+body { font-family: Arial; background:#e8f8ff; margin:0; padding:0; }
+.header { background:black; color:white; padding:15px; text-align:center; }
+.logo { width:120px; border-radius:8px; }
+.card { background:white; margin:20px; padding:20px; border-radius:10px; }
+button { background:#00c8ff; color:white; padding:10px; border:none; border-radius:6px; cursor:pointer; }
+.admin-link { display:block; text-align:center; margin:20px; font-weight:bold; }

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel Administrador</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <h1>Panel Administrador</h1>
+  </header>
+
+  <main id="login-area">
+    <section class="card">
+      <h2>Iniciar Sesión</h2>
+      <input type="text" id="user" placeholder="Usuario">
+      <input type="password" id="pass" placeholder="Contraseña">
+      <button onclick="login()">Ingresar</button>
+      <p id="login-msg"></p>
+    </section>
+  </main>
+
+  <main id="admin-area" style="display:none;">
+    <section class="card">
+      <h2>Agregar Miembro</h2>
+      <input type="text" id="name" placeholder="Nombre Completo">
+      <input type="text" id="dni" placeholder="DNI">
+      <button onclick="addMember()">Agregar</button>
+    </section>
+
+    <section class="card">
+      <h2>Lista de Miembros</h2>
+      <ul id="list"></ul>
+    </section>
+  </main>
+
+<script>
+const USER = "Edmar Arlen Medina Atalaya";
+const PASS = "2026_Celendin";
+
+function login() {
+  let u = document.getElementById("user").value.trim();
+  let p = document.getElementById("pass").value.trim();
+  if(u === USER && p === PASS){
+    document.getElementById("login-area").style.display="none";
+    document.getElementById("admin-area").style.display="block";
+    loadMembers();
+  } else {
+    document.getElementById("login-msg").innerText = "Usuario o contraseña incorrectos";
+  }
+}
+
+function loadMembers(){
+  let m = JSON.parse(localStorage.getItem("members")||"[]");
+  let list = document.getElementById("list");
+  list.innerHTML="";
+  m.forEach((x,i)=>{
+    list.innerHTML += `<li>${x.name} — DNI: ${x.dni}</li>`;
+  });
+}
+
+function addMember(){
+  let name = document.getElementById("name").value;
+  let dni = document.getElementById("dni").value;
+  if(!name || !dni) return;
+
+  let m = JSON.parse(localStorage.getItem("members")||"[]");
+  m.push({name,dni});
+  localStorage.setItem("members",JSON.stringify(m));
+  loadMembers();
+}
+</script>
+
+</body>
+</html>
